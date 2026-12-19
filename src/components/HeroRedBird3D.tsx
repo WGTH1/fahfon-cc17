@@ -167,10 +167,10 @@ export default function HeroRedBird3D() {
 
     // 5. Animation loop (ลอยขึ้นลงนุ่ม ๆ + หมุนตามมือ)
     let animId = 0;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
     const animate = () => {
       animId = requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
+      const t = (performance.now() - startTime) / 1000;
       bird.position.y = Math.sin(t * 2.2) * 0.1;
       if (!isDragging) {
         bird.rotation.y += (targetRotY + Math.sin(t * 0.9) * 0.22 - bird.rotation.y) * 0.06;

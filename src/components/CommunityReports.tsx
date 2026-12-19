@@ -72,9 +72,10 @@ export function CommunityReports({ location }: { location: LocationInfo }) {
     setSubmitting(false);
   };
 
-  // ลบรายงานออกจาก Supabase
+  // ลบรายงานออกจาก Supabase (มีกล่องยืนยันก่อนลบกันมือลั่น)
   const handleDelete = async (id: string) => {
     if (!supabase) return;
+    if (!window.confirm("ต้องการลบรายงานนี้ใช่ไหม?")) return;
     const { error } = await supabase.from("weather_reports").delete().eq("id", id);
     if (!error) {
       setReports((prev) => prev.filter((r) => r.id !== id));
