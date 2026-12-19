@@ -21,6 +21,8 @@ export function CommunityReports({ location }: { location: LocationInfo }) {
   const [nickname, setNickname] = useState("");
   const [note, setNote] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [confirmTarget, setConfirmTarget] = useState<WeatherReportRow | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadReports = useCallback(async () => {
     if (!supabase) {
@@ -72,17 +74,22 @@ export function CommunityReports({ location }: { location: LocationInfo }) {
     setSubmitting(false);
   };
 
-  // ลบรายงานออกจาก Supabase (มีกล่องยืนยันก่อนลบกันมือลั่น)
-  const handleDelete = async (id: string) => {
-    if (!supabase) return;
-    if (!window.confirm("ต้องการลบรายงานนี้ใช่ไหม?")) return;
-    const { error } = await supabase.from("weather_reports").delete().eq("id", id);
+  // ยืนยันการลบรายงานออกจาก Supabase ผ่าน Modal สวย ๆ
+  const handleConfirmDelete = async () => {
+    if (!supabase || !confirmTarget) return;
+    setDeleting(true);
+    const { error } = await supabase
+      .from("weather_reports")
+      .delete()
+      .eq("id", confirmTarget.id);
     if (!error) {
-      setReports((prev) => prev.filter((r) => r.id !== id));
+      setReports((prev) => prev.filter((r) => r.id !== confirmTarget.id));
       setFeedback("ลบรายงานเรียบร้อยแล้ว");
     } else {
       setFeedback("ลบรายงานไม่สำเร็จ ลองใหม่อีกครั้งนะครับ");
     }
+    setDeleting(false);
+    setConfirmTarget(null);
   };
 
   return (
@@ -187,7 +194,7 @@ export function CommunityReports({ location }: { location: LocationInfo }) {
                 <span>โดย {r.nickname}</span>
                 <button
                   type="button"
-                  onClick={() => handleDelete(r.id)}
+                  onClick={() => setConfirmTarget(r)}
                   title="ลบรายงานนี้"
                   className="rounded-md p-1 text-slate-400 transition hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/40 dark:hover:text-rose-400"
                 >
@@ -196,6 +203,48 @@ export function CommunityReports({ location }: { location: LocationInfo }) {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Modal ยืนยันการลบธีม ClickCamp 17 */}
+      {confirmTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#140633]/70 p-4 backdrop-blur-sm"
+          onClick={() => !deleting && setConfirmTarget(null)}
+        >
+          <div
+            className="w-full max-w-sm rounded-[26px] border border-[#e4cdf8]/50 bg-gradient-to-br from-[#3d1a85] to-[#2a0f63] p-6 text-center text-white shadow-[0_24px_60px_rgba(10,3,28,0.6)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/20 text-rose-300 ring-4 ring-rose-500/15">
+              <Trash2 className="h-6 w-6" />
+            </div>
+            <h3 className="text-lg font-bold text-white">ยืนยันการลบรายงาน?</h3>
+            <p className="mt-1.5 text-sm text-[#e4cdf8]/90">
+              “{confirmTarget.condition}” · {confirmTarget.location_name}
+            </p>
+            <p className="mt-1 text-xs text-white/60">ลบแล้วไม่สามารถกู้คืนได้นะครับ</p>
+
+            <div className="mt-5 flex gap-3">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setConfirmTarget(null)}
+                className="flex-1 rounded-full border border-white/25 bg-white/10 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20 disabled:opacity-50"
+              >
+                ยกเลิก
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={handleConfirmDelete}
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 py-2.5 text-sm font-bold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60"
+              >
+                {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
+                ลบทันที
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </section>
