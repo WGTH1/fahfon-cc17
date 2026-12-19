@@ -540,26 +540,58 @@ export default function HomePage() {
               Presented by
             </p>
             <div className="grid grid-cols-2 items-center justify-items-center gap-6 sm:grid-cols-4">
-              <img
-                src="https://egco.clickcamp17.com/assets/img/sponsor-exxonmobil.png"
-                alt="ExxonMobil"
-                className="h-10 w-auto object-contain transition hover:scale-105"
-              />
-              <img
-                src="https://egco.clickcamp17.com/assets/img/sponsor-egat.png"
-                alt="กฟผ. — การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย"
-                className="h-12 w-auto object-contain transition hover:scale-105"
-              />
-              <img
-                src="https://egco.clickcamp17.com/assets/img/sponsor-nongpho.jpg"
-                alt="หนองโพ (NONGPHO)"
-                className="h-11 w-auto rounded-md object-contain transition hover:scale-105"
-              />
-              <img
-                src="https://egco.clickcamp17.com/assets/img/sponsor-camphub.png"
-                alt="Camp Hub"
-                className="h-10 w-auto object-contain transition hover:scale-105"
-              />
+              <a
+                href="https://www.exxonmobil.co.th/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="ไปยังเว็บไซต์ ExxonMobil Thailand"
+                className="transition hover:scale-110"
+              >
+                <img
+                  src="https://egco.clickcamp17.com/assets/img/sponsor-exxonmobil.png"
+                  alt="ExxonMobil"
+                  className="h-10 w-auto object-contain"
+                />
+              </a>
+              <a
+                href="https://www.egat.co.th/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="ไปยังเว็บไซต์ กฟผ. (EGAT)"
+                className="transition hover:scale-110"
+              >
+                <img
+                  src="https://egco.clickcamp17.com/assets/img/sponsor-egat.png"
+                  alt="กฟผ. — การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย"
+                  className="h-12 w-auto object-contain"
+                />
+              </a>
+              <a
+                href="https://www.nongpho.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="ไปยังเว็บไซต์ หนองโพ (NONGPHO)"
+                className="transition hover:scale-110"
+              >
+                <img
+                  src="https://egco.clickcamp17.com/assets/img/sponsor-nongpho.jpg"
+                  alt="หนองโพ (NONGPHO)"
+                  className="h-11 w-auto rounded-md object-contain"
+                />
+              </a>
+              <a
+                href="https://www.camphub.in.th/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="ไปยังเว็บไซต์ Camp Hub"
+                className="transition hover:scale-110"
+              >
+                <img
+                  src="https://egco.clickcamp17.com/assets/img/sponsor-camphub.png"
+                  alt="Camp Hub"
+                  className="h-10 w-auto object-contain"
+                />
+              </a>
             </div>
           </div>
         </section>
