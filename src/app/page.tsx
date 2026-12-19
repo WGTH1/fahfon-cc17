@@ -170,12 +170,14 @@ export default function HomePage() {
                 setActiveTab("today");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 transition hover:scale-105"
+              title="กลับหน้าหลัก"
             >
-              <SlingshotLogoIcon />
-              <span className="font-[family-name:var(--font-display)] text-lg font-black tracking-tight text-white sm:text-xl">
-                CLICK CAMP <span className="text-[#ffd76a]">17</span>
-              </span>
+              <img
+                src="/logo-cc17.webp"
+                alt="ClickCamp 17"
+                className="h-10 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+              />
             </button>
 
             <nav className="hidden items-center gap-5 text-sm font-medium sm:flex">

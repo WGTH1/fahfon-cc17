@@ -131,16 +131,11 @@ export function HumidityBlueBirds() {
 export function SunsetWhiteBird() {
   return (
     <InteractiveBird powerClass="bird-bounce" powerLabel="🥚 ปล่อยไข่!">
-      <svg width="52" height="52" viewBox="0 0 64 64" fill="none" className="shrink-0">
-        <ellipse cx="32" cy="36" rx="20" ry="22" fill="#FFFFFF" stroke="#0F172A" strokeWidth="3.5" />
-        <ellipse cx="22" cy="38" rx="4" ry="2.5" fill="#FCA5A5" />
-        <ellipse cx="42" cy="38" rx="4" ry="2.5" fill="#FCA5A5" />
-        <circle cx="24" cy="30" r="4.5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
-        <circle cx="40" cy="30" r="4.5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
-        <circle cx="25" cy="30" r="2" fill="#0F172A" />
-        <circle cx="39" cy="30" r="2" fill="#0F172A" />
-        <path d="M27 36 L37 36 L32 43 Z" fill="#FACC15" stroke="#0F172A" strokeWidth="2.5" strokeLinejoin="round" />
-      </svg>
+      <img
+        src="/birds/matilda.jpg"
+        alt="Matilda นกขาว"
+        className="h-14 w-14 rounded-2xl border-2 border-[#ffd76a] object-cover shadow-md"
+      />
     </InteractiveBird>
   );
 }
