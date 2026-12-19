@@ -1,6 +1,43 @@
 "use client";
 
-// ตัวละครการ์ตูนนกสไตล์ Angry Birds (วาดด้วย SVG เอง สดใส คมชัด โหลดไว!)
+import { useState } from "react";
+
+// ตัวละครการ์ตูนนกสไตล์ Angry Birds + กดแล้วปล่อยพลังพิเศษตามความสามารถแต่ละตัว!
+function InteractiveBird({
+  children,
+  powerClass,
+  powerLabel,
+}: {
+  children: React.ReactNode;
+  powerClass: string;
+  powerLabel: string;
+}) {
+  const [active, setActive] = useState(false);
+
+  const trigger = () => {
+    setActive(false);
+    requestAnimationFrame(() => {
+      setActive(true);
+      setTimeout(() => setActive(false), 600);
+    });
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={trigger}
+      title={`คลิกเพื่อใช้พลัง: ${powerLabel}`}
+      className={`relative cursor-pointer select-none transition hover:scale-110 ${active ? powerClass : ""}`}
+    >
+      {children}
+      {active && (
+        <span className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#ffd76a] px-2 py-0.5 text-[10px] font-black text-[#2a0f63] shadow">
+          {powerLabel}
+        </span>
+      )}
+    </button>
+  );
+}
 
 export function SlingshotLogoIcon() {
   return (
@@ -45,93 +82,65 @@ export function HeroRedBird() {
 
 export function PeekingYellowBird() {
   return (
-    <svg width="56" height="50" viewBox="0 0 64 56" fill="none" className="drop-shadow-[0_3px_0_rgba(15,23,42,0.3)]">
-      {/* หงอน */}
-      <path d="M28 12 L22 2 L32 8 L36 0 L38 12 Z" fill="#0F172A" />
-      {/* ตัวสามเหลี่ยมเหลือง */}
-      <path d="M32 10 L58 54 L6 54 Z" fill="#FACC15" stroke="#0F172A" strokeWidth="3.5" strokeLinejoin="round" />
-      {/* ตา */}
-      <circle cx="24" cy="36" r="5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
-      <circle cx="40" cy="36" r="5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
-      <circle cx="26" cy="36" r="2" fill="#0F172A" />
-      <circle cx="38" cy="36" r="2" fill="#0F172A" />
-      {/* คิ้ว */}
-      <path d="M16 28 L32 33 L48 28" stroke="#9A3412" strokeWidth="4" strokeLinecap="round" />
-      {/* ปาก */}
-      <path d="M26 42 L38 42 L32 50 Z" fill="#F97316" stroke="#0F172A" strokeWidth="2.5" strokeLinejoin="round" />
-    </svg>
+    <InteractiveBird powerClass="bird-dash" powerLabel="⚡ พุ่งสปีด!">
+      <img
+        src="/birds/chuck.jpg"
+        alt="Chuck นกเหลืองสายสปีด"
+        className="h-14 w-14 rounded-2xl border-2 border-[#ffd76a] object-cover shadow-lg"
+      />
+    </InteractiveBird>
   );
 }
 
 export function UvSunglassesBird() {
   return (
-    <svg width="56" height="56" viewBox="0 0 64 64" fill="none" className="shrink-0">
-      <circle cx="32" cy="36" r="22" fill="#DC2626" stroke="#0F172A" strokeWidth="3.5" />
-      <ellipse cx="32" cy="50" rx="14" ry="7" fill="#FEF3C7" stroke="#0F172A" strokeWidth="2.5" />
-      {/* แว่นกันแดดเท่ ๆ */}
-      <rect x="14" y="25" width="16" height="11" rx="3" fill="#0F172A" />
-      <rect x="34" y="25" width="16" height="11" rx="3" fill="#0F172A" />
-      <line x1="30" y1="29" x2="34" y2="29" stroke="#0F172A" strokeWidth="3.5" />
-      <line x1="17" y1="28" x2="23" y2="33" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
-      <line x1="37" y1="28" x2="43" y2="33" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
-      {/* ปาก */}
-      <path d="M27 40 L37 40 L32 47 Z" fill="#FACC15" stroke="#0F172A" strokeWidth="2.5" strokeLinejoin="round" />
-    </svg>
+    <InteractiveBird powerClass="bird-bounce" powerLabel="💥 ฮึบ! กันแดด">
+      <img
+        src="/birds/hero-red.jpg"
+        alt="Red นกแดง"
+        className="h-14 w-14 rounded-2xl border-2 border-[#ffd76a] object-cover shadow-md"
+      />
+    </InteractiveBird>
   );
 }
 
 export function WindBlackBird() {
   return (
-    <svg width="56" height="56" viewBox="0 0 64 64" fill="none" className="shrink-0">
-      {/* หงอนชนวน */}
-      <path d="M30 14 Q34 6 38 10" stroke="#0F172A" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="38" cy="10" r="3" fill="#FACC15" stroke="#0F172A" strokeWidth="2" />
-      <circle cx="32" cy="36" r="21" fill="#1E293B" stroke="#0F172A" strokeWidth="3.5" />
-      <ellipse cx="32" cy="48" rx="13" ry="7" fill="#64748B" />
-      {/* ตา */}
-      <circle cx="24" cy="30" r="5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
-      <circle cx="40" cy="30" r="5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
-      <circle cx="26" cy="30" r="2" fill="#0F172A" />
-      <circle cx="42" cy="30" r="2" fill="#0F172A" />
-      <path d="M16 23 L32 27 L48 23" stroke="#EA580C" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M28 38 L40 36 L34 45 Z" fill="#FACC15" stroke="#0F172A" strokeWidth="2.5" strokeLinejoin="round" />
-    </svg>
+    <InteractiveBird powerClass="bird-explode" powerLabel="💣 ตูม!!">
+      <img
+        src="/birds/bomb.jpg"
+        alt="Bomb นกดำระเบิด"
+        className="h-14 w-14 rounded-2xl border-2 border-[#ff8ae2] object-cover shadow-md"
+      />
+    </InteractiveBird>
   );
 }
 
 export function HumidityBlueBirds() {
   return (
-    <svg width="58" height="56" viewBox="0 0 64 64" fill="none" className="shrink-0">
-      {/* นกฟ้าตัวบน */}
-      <circle cx="32" cy="22" r="13" fill="#38BDF8" stroke="#0F172A" strokeWidth="3" />
-      <circle cx="28" cy="21" r="3" fill="#FFF" stroke="#0F172A" strokeWidth="1.8" />
-      <circle cx="36" cy="21" r="3" fill="#FFF" stroke="#0F172A" strokeWidth="1.8" />
-      <path d="M29 25 L35 25 L32 29 Z" fill="#FACC15" stroke="#0F172A" strokeWidth="1.8" />
-      {/* นกฟ้าซ้าย */}
-      <circle cx="19" cy="43" r="12" fill="#0EA5E9" stroke="#0F172A" strokeWidth="3" />
-      <circle cx="16" cy="42" r="2.8" fill="#FFF" stroke="#0F172A" strokeWidth="1.8" />
-      <circle cx="22" cy="42" r="2.8" fill="#FFF" stroke="#0F172A" strokeWidth="1.8" />
-      <path d="M16 46 L22 46 L19 49 Z" fill="#FACC15" stroke="#0F172A" strokeWidth="1.8" />
-      {/* นกฟ้าขวา */}
-      <circle cx="45" cy="43" r="12" fill="#0EA5E9" stroke="#0F172A" strokeWidth="3" />
-      <circle cx="42" cy="42" r="2.8" fill="#FFF" stroke="#0F172A" strokeWidth="1.8" />
-      <circle cx="48" cy="42" r="2.8" fill="#FFF" stroke="#0F172A" strokeWidth="1.8" />
-      <path d="M42 46 L48 46 L45 49 Z" fill="#FACC15" stroke="#0F172A" strokeWidth="1.8" />
-    </svg>
+    <InteractiveBird powerClass="bird-split" powerLabel="✨ แตกตัว 3!">
+      <img
+        src="/birds/blues.jpg"
+        alt="The Blues แก๊งนกฟ้า"
+        className="h-14 w-14 rounded-2xl border-2 border-[#86d4ff] object-cover shadow-md"
+      />
+    </InteractiveBird>
   );
 }
 
 export function SunsetWhiteBird() {
   return (
-    <svg width="52" height="52" viewBox="0 0 64 64" fill="none" className="shrink-0">
-      <ellipse cx="32" cy="36" rx="20" ry="22" fill="#FFFFFF" stroke="#0F172A" strokeWidth="3.5" />
-      <ellipse cx="22" cy="38" rx="4" ry="2.5" fill="#FCA5A5" />
-      <ellipse cx="42" cy="38" rx="4" ry="2.5" fill="#FCA5A5" />
-      <circle cx="24" cy="30" r="4.5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
-      <circle cx="40" cy="30" r="4.5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
-      <circle cx="25" cy="30" r="2" fill="#0F172A" />
-      <circle cx="39" cy="30" r="2" fill="#0F172A" />
-      <path d="M27 36 L37 36 L32 43 Z" fill="#FACC15" stroke="#0F172A" strokeWidth="2.5" strokeLinejoin="round" />
-    </svg>
+    <InteractiveBird powerClass="bird-bounce" powerLabel="🥚 ปล่อยไข่!">
+      <svg width="52" height="52" viewBox="0 0 64 64" fill="none" className="shrink-0">
+        <ellipse cx="32" cy="36" rx="20" ry="22" fill="#FFFFFF" stroke="#0F172A" strokeWidth="3.5" />
+        <ellipse cx="22" cy="38" rx="4" ry="2.5" fill="#FCA5A5" />
+        <ellipse cx="42" cy="38" rx="4" ry="2.5" fill="#FCA5A5" />
+        <circle cx="24" cy="30" r="4.5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
+        <circle cx="40" cy="30" r="4.5" fill="#FFF" stroke="#0F172A" strokeWidth="2.5" />
+        <circle cx="25" cy="30" r="2" fill="#0F172A" />
+        <circle cx="39" cy="30" r="2" fill="#0F172A" />
+        <path d="M27 36 L37 36 L32 43 Z" fill="#FACC15" stroke="#0F172A" strokeWidth="2.5" strokeLinejoin="round" />
+      </svg>
+    </InteractiveBird>
   );
 }

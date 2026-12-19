@@ -78,7 +78,7 @@ export function CommunityReports({ location }: { location: LocationInfo }) {
         <div className="flex items-center gap-2">
           <MessageSquarePlus className="h-5 w-5 text-[#5b2fa8] dark:text-[#ffd76a]" />
           <h2 className="text-lg font-bold text-[#2a0f63] dark:text-white">
-            รายงานอากาศจากเพื่อน ๆ (Supabase)
+            รายงานอากาศจากเพื่อน ๆ
           </h2>
         </div>
         <span className="rounded-full bg-[#5b2bb5]/10 px-3 py-1 text-xs font-semibold text-[#5b2fa8] dark:bg-white/10 dark:text-[#e4cdf8]">

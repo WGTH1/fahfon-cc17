@@ -166,7 +166,10 @@ export default function HomePage() {
           {/* โลโก้ + เมนู */}
           <div className="flex items-center gap-6">
             <button
-              onClick={() => setActiveTab("today")}
+              onClick={() => {
+                setActiveTab("today");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
               className="flex items-center gap-2"
             >
               <SlingshotLogoIcon />
@@ -560,7 +563,7 @@ export default function HomePage() {
         </section>
 
         <footer className="pb-6 pt-3 text-center text-xs text-[#e4cdf8]">
-          ข้อมูลสภาพอากาศจริงจาก Open-Meteo API · เรดาร์ฝนจาก RainViewer API · ธีม ClickCamp 17
+          ฟ้าฝน · ClickCamp 17
         </footer>
       </main>
     </div>
