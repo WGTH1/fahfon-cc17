@@ -4,32 +4,33 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-thai), "Noto Sans Thai", system-ui, sans-serif;
+  --font-sans: var(--font-body), "Prompt", system-ui, sans-serif;
+  --font-display: var(--font-display), "Unbounded", var(--font-body), system-ui, sans-serif;
 }
 
 body {
-  font-family: var(--font-thai), "Noto Sans Thai", system-ui, sans-serif;
+  font-family: var(--font-body), "Prompt", system-ui, sans-serif;
 }
 
 /* ป้ายชื่อสถานที่บนแผนที่เรดาร์ฝน */
 .fahfon-marker-label {
-  background: rgba(255, 255, 255, 0.95) !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 8px !important;
-  color: #0f172a !important;
-  font-weight: 600 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 2px solid #5b2fa8 !important;
+  border-radius: 10px !important;
+  color: #2a0f63 !important;
+  font-weight: 700 !important;
   font-size: 12px !important;
   padding: 2px 8px !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15) !important;
+  box-shadow: 0 2px 8px rgba(42, 15, 99, 0.25) !important;
 }
 .fahfon-marker-label::before {
   display: none !important;
 }
 
-/* แอนิเมชันลอยนุ่ม ๆ ให้ไอคอนอากาศ */
+/* แอนิเมชันลอยนุ่ม ๆ ให้ไอคอนอากาศและนก */
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(-5px); }
 }
 .animate-float-slow {
   animation: floatSlow 4s ease-in-out infinite;
@@ -44,24 +45,62 @@ body {
   scrollbar-width: none;
 }
 
-/* ธีมการ์ตูน Angry Birds · ClickCamp 17 */
-.comic-card {
-  border: 3px solid #0f172a;
-  box-shadow: 0 5px 0 #0f172a;
+/* ธีม ClickCamp 17 · Angry Birds Space (อ้างอิง egco.clickcamp17.com) */
+.cc17-bg {
+  background:
+    radial-gradient(60% 45% at 12% 10%, rgba(255, 110, 220, 0.35), transparent 70%),
+    radial-gradient(50% 45% at 88% 18%, rgba(90, 170, 255, 0.32), transparent 70%),
+    radial-gradient(45% 40% at 50% 90%, rgba(255, 214, 106, 0.16), transparent 70%),
+    linear-gradient(180deg, #2a0f63 0%, #5b2bb5 48%, #3d1a85 100%);
 }
-.dark .comic-card {
-  border-color: #38bdf8;
-  box-shadow: 0 5px 0 #020617;
-}
-
-.wood-sign {
-  background: linear-gradient(180deg, #c68642 0%, #9a5b25 55%, #7c4518 100%);
-  border: 3px solid #0f172a;
-  box-shadow: 0 3px 0 #0f172a;
-  color: #fff;
-  text-shadow: 0 2px 0 #0f172a;
+.dark .cc17-bg {
+  background:
+    radial-gradient(55% 40% at 15% 12%, rgba(255, 110, 220, 0.22), transparent 70%),
+    radial-gradient(45% 40% at 85% 20%, rgba(90, 170, 255, 0.2), transparent 70%),
+    linear-gradient(180deg, #13072e 0%, #240c52 55%, #160936 100%);
 }
 
-.comic-logo-text {
-  text-shadow: -2px -2px 0 #0f172a, 2px -2px 0 #0f172a, -2px 2px 0 #0f172a, 2px 2px 0 #0f172a, 0 4px 0 #0f172a;
+/* การ์ด Moon Slab สีขาวอมม่วง พร้อมขอบล่างสีม่วงหนา */
+.moon-slab {
+  background-color: #faf7fb;
+  background-image:
+    radial-gradient(circle at 86% 18%, rgba(125, 87, 176, 0.08) 0 18px, transparent 19px),
+    radial-gradient(circle at 10% 82%, rgba(125, 87, 176, 0.06) 0 24px, transparent 25px);
+  color: #2a0f63;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 -7px 0 rgba(91, 47, 168, 0.16), 0 14px 32px rgba(18, 6, 46, 0.28);
+}
+.dark .moon-slab {
+  background-color: #23114d;
+  background-image: none;
+  color: #faf7fb;
+  border: 1.5px solid rgba(228, 205, 248, 0.22);
+  box-shadow: inset 0 -6px 0 rgba(15, 6, 38, 0.55), 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* ป้ายหัวข้อสไตล์ ClickCamp 17 Gold */
+.cc17-pill-title {
+  background: linear-gradient(125deg, #ffe585, #ffbc69 52%, #ff9bdb);
+  color: #371660;
+  border: 1.5px solid rgba(255, 235, 174, 0.95);
+  box-shadow: 0 0 0 3px rgba(255, 215, 106, 0.25), 0 6px 16px rgba(42, 15, 99, 0.28);
+}
+
+/* การ์ดหลัก Hero สีม่วงเนบิวลา */
+.cc17-hero-card {
+  background:
+    radial-gradient(70% 60% at 85% 25%, rgba(255, 215, 106, 0.28), transparent 65%),
+    radial-gradient(60% 60% at 15% 85%, rgba(255, 138, 226, 0.24), transparent 70%),
+    linear-gradient(135deg, #3d1a85 0%, #5b2bb5 52%, #7a45cf 100%);
+  border: 1.5px solid rgba(228, 205, 248, 0.45);
+  box-shadow: 0 18px 44px rgba(15, 5, 40, 0.42);
+}
+
+/* กรอบป้ายสปอนเซอร์สีขาวตามเว็บ egco.clickcamp17.com */
+.cc17-sponsors-plate {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  border: 1.5px solid rgba(228, 205, 248, 0.8);
+  box-shadow: 0 12px 30px rgba(18, 6, 46, 0.25);
 }

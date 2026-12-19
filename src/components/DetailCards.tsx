@@ -49,8 +49,8 @@ export function DetailCards({ current, today }: DetailCardsProps) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {/* 1. ดัชนี UV */}
-      <div className="comic-card rounded-[24px] bg-white p-5 transition hover:-translate-y-0.5 dark:bg-slate-900/95">
-        <div className="mb-2 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+      <div className="moon-slab p-5 transition hover:-translate-y-1">
+        <div className="mb-2 flex items-center justify-between text-sm font-bold text-[#5b2fa8] dark:text-[#e4cdf8]">
           <div className="flex items-center gap-2">
             <Sun className="h-4 w-4 text-amber-500" />
             <span>ดัชนี UV</span>
@@ -102,8 +102,8 @@ export function DetailCards({ current, today }: DetailCardsProps) {
       </div>
 
       {/* 2. ลม */}
-      <div className="comic-card rounded-[24px] bg-white p-5 transition hover:-translate-y-0.5 dark:bg-slate-900/95">
-        <div className="mb-2 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+      <div className="moon-slab p-5 transition hover:-translate-y-1">
+        <div className="mb-2 flex items-center justify-between text-sm font-bold text-[#5b2fa8] dark:text-[#e4cdf8]">
           <div className="flex items-center gap-2">
             <Wind className="h-4 w-4 text-sky-500" />
             <span>ลม</span>
@@ -139,8 +139,8 @@ export function DetailCards({ current, today }: DetailCardsProps) {
       </div>
 
       {/* 3. ความชื้น */}
-      <div className="comic-card rounded-[24px] bg-white p-5 transition hover:-translate-y-0.5 dark:bg-slate-900/95">
-        <div className="mb-2 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+      <div className="moon-slab p-5 transition hover:-translate-y-1">
+        <div className="mb-2 flex items-center justify-between text-sm font-bold text-[#5b2fa8] dark:text-[#e4cdf8]">
           <div className="flex items-center gap-2">
             <Droplet className="h-4 w-4 text-blue-500" />
             <span>ความชื้น</span>
@@ -177,8 +177,8 @@ export function DetailCards({ current, today }: DetailCardsProps) {
       </div>
 
       {/* 4. พระอาทิตย์ขึ้น / ตก */}
-      <div className="comic-card rounded-[24px] bg-white p-5 transition hover:-translate-y-0.5 dark:bg-slate-900/95">
-        <div className="mb-2 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+      <div className="moon-slab p-5 transition hover:-translate-y-1">
+        <div className="mb-2 flex items-center justify-between text-sm font-bold text-[#5b2fa8] dark:text-[#e4cdf8]">
           <div className="flex items-center gap-2">
             <Sunrise className="h-4 w-4 text-amber-500" />
             <span>พระอาทิตย์ขึ้น / ตก</span>

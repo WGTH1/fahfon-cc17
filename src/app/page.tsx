@@ -158,23 +158,23 @@ export default function HomePage() {
   const currentDesc = weather ? describeWeatherCode(weather.current.weatherCode) : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#4FC3F7] via-[#81D4FA] to-[#B3E5FC] text-slate-900 transition-colors duration-300 dark:from-[#0B1220] dark:via-[#0F172A] dark:to-[#111C33] dark:text-slate-100">
-      {/* แถบเมนูด้านบน */}
-      <header className="sticky top-0 z-30 border-b-[3px] border-slate-900 bg-white/95 shadow-sm backdrop-blur-md dark:border-sky-400/60 dark:bg-slate-900/95">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div className="cc17-bg min-h-screen text-white transition-colors duration-300">
+      {/* แถบเมนูแบบ Glass Pill ลอยสไตล์ egco.clickcamp17.com */}
+      <header className="sticky top-0 z-30 px-4 pt-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 rounded-full border-[1.5px] border-white/45 bg-[#542e96]/70 px-5 py-2.5 shadow-[0_10px_28px_rgba(18,6,46,0.35)] backdrop-blur-md">
           {/* โลโก้ + เมนู */}
           <div className="flex items-center gap-6">
             <button
               onClick={() => setActiveTab("today")}
-              className="flex items-center gap-1.5"
+              className="flex items-center gap-2"
             >
               <SlingshotLogoIcon />
-              <span className="comic-logo-text text-xl font-black italic tracking-tight text-[#EF4444] sm:text-2xl">
-                CLICK CAMP <span className="text-[#FACC15]">17</span>
+              <span className="font-[family-name:var(--font-display)] text-lg font-black tracking-tight text-white sm:text-xl">
+                CLICK CAMP <span className="text-[#ffd76a]">17</span>
               </span>
             </button>
 
-            <nav className="hidden items-center gap-6 text-sm font-medium sm:flex">
+            <nav className="hidden items-center gap-5 text-sm font-medium sm:flex">
               {(
                 [
                   { id: "today", label: "วันนี้" },
@@ -185,16 +185,13 @@ export default function HomePage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative py-2 transition ${
+                  className={`relative rounded-full px-3.5 py-1.5 transition ${
                     activeTab === tab.id
-                      ? "font-semibold text-blue-600 dark:text-sky-400"
-                      : "text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-sky-300"
+                      ? "bg-[#ffd76a] font-bold text-[#2a0f63] shadow-[0_0_0_3px_rgba(255,215,106,0.28)]"
+                      : "text-white/85 hover:bg-white/15 hover:text-white"
                   }`}
                 >
                   {tab.label}
-                  {activeTab === tab.id && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[3px] rounded-full bg-blue-600 dark:bg-sky-400" />
-                  )}
                 </button>
               ))}
             </nav>
@@ -314,7 +311,7 @@ export default function HomePage() {
               <>
                 <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
                   {/* Hero Weather Card */}
-                  <div className="comic-card relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0B4F7A] via-[#1374A3] to-[#22A3C4] p-7 text-white lg:col-span-7 dark:from-[#0E243B] dark:via-[#163856] dark:to-[#1F4C6E]">
+                  <div className="cc17-hero-card relative overflow-hidden rounded-[28px] p-7 text-white lg:col-span-7">
                     {/* ลวดลายบรรยากาศเมฆ/แสงแดด */}
                     <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-200/20 blur-3xl" />
                     <div className="pointer-events-none absolute bottom-0 right-0 h-44 w-72 rounded-tl-full bg-lime-400/20 blur-2xl" />
@@ -379,17 +376,17 @@ export default function HomePage() {
                 </section>
 
                 {/* พยากรณ์รายชั่วโมง */}
-                <section className="comic-card relative rounded-[26px] bg-white/95 p-5 pt-7 dark:bg-slate-900/95">
+                <section className="moon-slab relative p-5 pt-7">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-end gap-2">
-                      <h2 className="wood-sign -mt-10 -rotate-1 rounded-xl px-5 py-1.5 text-lg font-extrabold tracking-wide">
+                      <h2 className="cc17-pill-title -mt-10 rounded-full px-5 py-1.5 text-base font-extrabold tracking-wide">
                         พยากรณ์รายชั่วโมง
                       </h2>
                       <div className="-mt-12 hidden sm:block">
                         <PeekingYellowBird />
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-sky-100 px-4 py-1.5 text-sm font-medium text-blue-700 dark:bg-sky-900/40 dark:text-sky-300">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#5b2bb5]/12 px-4 py-1.5 text-sm font-semibold text-[#5b2fa8] dark:bg-white/10 dark:text-[#ffd76a]">
                       <CloudRain className="h-4 w-4" />
                       {weather.rainStopMessage}
                     </span>
@@ -460,7 +457,7 @@ export default function HomePage() {
 
             {/* แท็บพยากรณ์ล่วงหน้า 7 วัน */}
             {activeTab === "weekly" && (
-              <section className="comic-card rounded-[26px] bg-white/95 p-6 dark:bg-slate-900/95">
+              <section className="moon-slab p-6">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                   <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
                     พยากรณ์อากาศ 7 วันล่วงหน้า
@@ -527,8 +524,39 @@ export default function HomePage() {
           </>
         ) : null}
 
-        <footer className="pb-4 pt-2 text-center text-xs text-slate-500 dark:text-slate-400">
-          ข้อมูลสภาพอากาศจริงจาก Open-Meteo API · เรดาร์ฝนจาก RainViewer API · พัฒนาเพื่อการเรียนรู้ ClickCamp 17
+        {/* ป้ายสปอนเซอร์ ClickCamp 17 (Presented by) */}
+        <section className="pt-4">
+          <div className="cc17-sponsors-plate mx-auto max-w-4xl px-6 py-5 text-center">
+            <p className="mb-4 font-[family-name:var(--font-display)] text-xs font-extrabold uppercase tracking-[0.18em] text-[#5b2fa8]">
+              Presented by
+            </p>
+            <div className="grid grid-cols-2 items-center justify-items-center gap-6 sm:grid-cols-4">
+              <img
+                src="https://egco.clickcamp17.com/assets/img/sponsor-exxonmobil.png"
+                alt="ExxonMobil"
+                className="h-10 w-auto object-contain transition hover:scale-105"
+              />
+              <img
+                src="https://egco.clickcamp17.com/assets/img/sponsor-egat.png"
+                alt="กฟผ. — การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย"
+                className="h-12 w-auto object-contain transition hover:scale-105"
+              />
+              <img
+                src="https://egco.clickcamp17.com/assets/img/sponsor-nongpho.jpg"
+                alt="หนองโพ (NONGPHO)"
+                className="h-11 w-auto rounded-md object-contain transition hover:scale-105"
+              />
+              <img
+                src="https://egco.clickcamp17.com/assets/img/sponsor-camphub.png"
+                alt="Camp Hub"
+                className="h-10 w-auto object-contain transition hover:scale-105"
+              />
+            </div>
+          </div>
+        </section>
+
+        <footer className="pb-6 pt-3 text-center text-xs text-[#e4cdf8]">
+          ข้อมูลสภาพอากาศจริงจาก Open-Meteo API · เรดาร์ฝนจาก RainViewer API · ธีม ClickCamp 17
         </footer>
       </main>
     </div>

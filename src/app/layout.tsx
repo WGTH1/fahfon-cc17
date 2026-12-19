@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Thai } from "next/font/google";
+import { Prompt, Unbounded } from "next/font/google";
 import "./globals.css";
 
-const notoSansThai = Noto_Sans_Thai({
+const prompt = Prompt({
   subsets: ["thai", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-thai",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-body",
+});
+
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: ["600", "800", "900"],
+  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
-  title: "ฟ้าฝน — พยากรณ์อากาศประเทศไทย",
-  description: "เว็บไซต์พยากรณ์อากาศและเรดาร์ฝนแบบเรียลไทม์ ข้อมูลจริงจาก Open-Meteo และ RainViewer",
+  title: "ฟ้าฝน · ClickCamp 17 — พยากรณ์อากาศประเทศไทย",
+  description: "เว็บไซต์พยากรณ์อากาศและเรดาร์ฝนแบบเรียลไทม์ ธีม ClickCamp 17 Angry Birds Space",
 };
 
 export default function RootLayout({
@@ -20,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th" suppressHydrationWarning>
-      <body className={`${notoSansThai.variable} font-sans antialiased`}>
+      <body className={`${prompt.variable} ${unbounded.variable} font-sans antialiased`}>
         {children}
       </body>
     </html>
