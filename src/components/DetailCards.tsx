@@ -3,6 +3,12 @@
 import { Droplet, Sun, Sunrise, Wind } from "lucide-react";
 import { getHumidityLabel, getUvAdvice, getWindDirectionInfo } from "@/lib/weather";
 import { CurrentWeather, DailyItem } from "@/lib/types";
+import {
+  HumidityBlueBirds,
+  SunsetWhiteBird,
+  UvSunglassesBird,
+  WindBlackBird,
+} from "@/components/BirdMascots";
 
 interface DetailCardsProps {
   current: CurrentWeather;
@@ -43,10 +49,13 @@ export function DetailCards({ current, today }: DetailCardsProps) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {/* 1. ดัชนี UV */}
-      <div className="rounded-[24px] border border-white/80 bg-white/95 p-5 shadow-md shadow-sky-900/5 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-700/70 dark:bg-slate-900/90">
-        <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
-          <Sun className="h-4 w-4 text-amber-500" />
-          <span>ดัชนี UV</span>
+      <div className="comic-card rounded-[24px] bg-white p-5 transition hover:-translate-y-0.5 dark:bg-slate-900/95">
+        <div className="mb-2 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+          <div className="flex items-center gap-2">
+            <Sun className="h-4 w-4 text-amber-500" />
+            <span>ดัชนี UV</span>
+          </div>
+          <UvSunglassesBird />
         </div>
         <div className="flex items-center gap-3">
           <div className="relative flex w-32 shrink-0 flex-col items-center">
@@ -93,10 +102,13 @@ export function DetailCards({ current, today }: DetailCardsProps) {
       </div>
 
       {/* 2. ลม */}
-      <div className="rounded-[24px] border border-white/80 bg-white/95 p-5 shadow-md shadow-sky-900/5 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-700/70 dark:bg-slate-900/90">
-        <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
-          <Wind className="h-4 w-4 text-sky-500" />
-          <span>ลม</span>
+      <div className="comic-card rounded-[24px] bg-white p-5 transition hover:-translate-y-0.5 dark:bg-slate-900/95">
+        <div className="mb-2 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+          <div className="flex items-center gap-2">
+            <Wind className="h-4 w-4 text-sky-500" />
+            <span>ลม</span>
+          </div>
+          <WindBlackBird />
         </div>
         <div className="flex items-center gap-4">
           <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-sky-200 bg-sky-50/70 dark:border-slate-700 dark:bg-slate-800/70">
@@ -127,10 +139,13 @@ export function DetailCards({ current, today }: DetailCardsProps) {
       </div>
 
       {/* 3. ความชื้น */}
-      <div className="rounded-[24px] border border-white/80 bg-white/95 p-5 shadow-md shadow-sky-900/5 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-700/70 dark:bg-slate-900/90">
-        <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
-          <Droplet className="h-4 w-4 text-blue-500" />
-          <span>ความชื้น</span>
+      <div className="comic-card rounded-[24px] bg-white p-5 transition hover:-translate-y-0.5 dark:bg-slate-900/95">
+        <div className="mb-2 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+          <div className="flex items-center gap-2">
+            <Droplet className="h-4 w-4 text-blue-500" />
+            <span>ความชื้น</span>
+          </div>
+          <HumidityBlueBirds />
         </div>
         <div className="flex items-center gap-4">
           <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-sky-100 bg-sky-50/70 dark:border-slate-700 dark:bg-slate-800">
@@ -162,10 +177,13 @@ export function DetailCards({ current, today }: DetailCardsProps) {
       </div>
 
       {/* 4. พระอาทิตย์ขึ้น / ตก */}
-      <div className="rounded-[24px] border border-white/80 bg-white/95 p-5 shadow-md shadow-sky-900/5 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-700/70 dark:bg-slate-900/90">
-        <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
-          <Sunrise className="h-4 w-4 text-amber-500" />
-          <span>พระอาทิตย์ขึ้น / ตก</span>
+      <div className="comic-card rounded-[24px] bg-white p-5 transition hover:-translate-y-0.5 dark:bg-slate-900/95">
+        <div className="mb-2 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-slate-100">
+          <div className="flex items-center gap-2">
+            <Sunrise className="h-4 w-4 text-amber-500" />
+            <span>พระอาทิตย์ขึ้น / ตก</span>
+          </div>
+          <SunsetWhiteBird />
         </div>
         <div className="flex flex-col justify-between">
           <svg viewBox="0 0 180 68" className="h-16 w-full">

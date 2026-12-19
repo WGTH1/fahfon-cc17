@@ -24,6 +24,15 @@ import {
 import { LocationInfo, WeatherData } from "@/lib/types";
 import { WeatherIcon } from "@/components/WeatherIcon";
 import { DetailCards } from "@/components/DetailCards";
+import {
+  PeekingYellowBird,
+  SlingshotLogoIcon,
+} from "@/components/BirdMascots";
+
+// โหลดนกแดง 3D เฉพาะฝั่ง Browser (ป้องกัน SSR error ของ WebGL/Three.js)
+const HeroRedBird3D = dynamic(() => import("@/components/HeroRedBird3D"), {
+  ssr: false,
+});
 
 // โหลดแผนที่เฉพาะฝั่ง Browser (ป้องกัน SSR error ของ Leaflet)
 const RadarMap = dynamic(() => import("@/components/RadarMap"), {
@@ -149,20 +158,20 @@ export default function HomePage() {
   const currentDesc = weather ? describeWeatherCode(weather.current.weatherCode) : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#EAF4FF] via-[#DCEEFF] to-[#D2E8FF] text-slate-900 transition-colors duration-300 dark:from-[#0B1220] dark:via-[#0F172A] dark:to-[#111C33] dark:text-slate-100">
+    <div className="min-h-screen bg-gradient-to-b from-[#4FC3F7] via-[#81D4FA] to-[#B3E5FC] text-slate-900 transition-colors duration-300 dark:from-[#0B1220] dark:via-[#0F172A] dark:to-[#111C33] dark:text-slate-100">
       {/* แถบเมนูด้านบน */}
-      <header className="sticky top-0 z-30 border-b border-white/70 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/85">
+      <header className="sticky top-0 z-30 border-b-[3px] border-slate-900 bg-white/95 shadow-sm backdrop-blur-md dark:border-sky-400/60 dark:bg-slate-900/95">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* โลโก้ + เมนู */}
           <div className="flex items-center gap-6">
             <button
               onClick={() => setActiveTab("today")}
-              className="flex items-center gap-2 text-2xl font-bold tracking-tight text-blue-600 dark:text-sky-400"
+              className="flex items-center gap-1.5"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-sm">
-                <CloudRain className="h-5 w-5" />
+              <SlingshotLogoIcon />
+              <span className="comic-logo-text text-xl font-black italic tracking-tight text-[#EF4444] sm:text-2xl">
+                CLICK CAMP <span className="text-[#FACC15]">17</span>
               </span>
-              <span>ฟ้าฝน</span>
             </button>
 
             <nav className="hidden items-center gap-6 text-sm font-medium sm:flex">
@@ -305,10 +314,15 @@ export default function HomePage() {
               <>
                 <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
                   {/* Hero Weather Card */}
-                  <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0E3F66] via-[#1C5D88] to-[#2C7B9D] p-7 text-white shadow-xl shadow-sky-900/15 lg:col-span-7 dark:from-[#0E243B] dark:via-[#163856] dark:to-[#1F4C6E]">
+                  <div className="comic-card relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0B4F7A] via-[#1374A3] to-[#22A3C4] p-7 text-white lg:col-span-7 dark:from-[#0E243B] dark:via-[#163856] dark:to-[#1F4C6E]">
                     {/* ลวดลายบรรยากาศเมฆ/แสงแดด */}
-                    <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-sky-200/20 blur-3xl" />
-                    <div className="pointer-events-none absolute bottom-0 right-0 h-44 w-72 rounded-tl-full bg-emerald-400/10 blur-2xl" />
+                    <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-200/20 blur-3xl" />
+                    <div className="pointer-events-none absolute bottom-0 right-0 h-44 w-72 rounded-tl-full bg-lime-400/20 blur-2xl" />
+
+                    {/* นกแดง 3D ใส่หมวกกันฝน (คลิกลากหมุนได้ 360°) */}
+                    <div className="absolute bottom-6 right-2 z-20 hidden sm:block md:right-6">
+                      <HeroRedBird3D />
+                    </div>
 
                     <div className="relative z-10 flex h-full flex-col justify-between gap-6">
                       <div>
@@ -365,11 +379,16 @@ export default function HomePage() {
                 </section>
 
                 {/* พยากรณ์รายชั่วโมง */}
-                <section className="rounded-[26px] border border-white/80 bg-white/95 p-5 shadow-md shadow-sky-900/5 dark:border-slate-700/70 dark:bg-slate-900/90">
+                <section className="comic-card relative rounded-[26px] bg-white/95 p-5 pt-7 dark:bg-slate-900/95">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                      พยากรณ์รายชั่วโมง
-                    </h2>
+                    <div className="flex items-end gap-2">
+                      <h2 className="wood-sign -mt-10 -rotate-1 rounded-xl px-5 py-1.5 text-lg font-extrabold tracking-wide">
+                        พยากรณ์รายชั่วโมง
+                      </h2>
+                      <div className="-mt-12 hidden sm:block">
+                        <PeekingYellowBird />
+                      </div>
+                    </div>
                     <span className="inline-flex items-center gap-2 rounded-full bg-sky-100 px-4 py-1.5 text-sm font-medium text-blue-700 dark:bg-sky-900/40 dark:text-sky-300">
                       <CloudRain className="h-4 w-4" />
                       {weather.rainStopMessage}
@@ -441,7 +460,7 @@ export default function HomePage() {
 
             {/* แท็บพยากรณ์ล่วงหน้า 7 วัน */}
             {activeTab === "weekly" && (
-              <section className="rounded-[26px] border border-white/80 bg-white/95 p-6 shadow-md shadow-sky-900/5 dark:border-slate-700/70 dark:bg-slate-900/90">
+              <section className="comic-card rounded-[26px] bg-white/95 p-6 dark:bg-slate-900/95">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                   <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
                     พยากรณ์อากาศ 7 วันล่วงหน้า

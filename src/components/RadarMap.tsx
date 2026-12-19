@@ -147,11 +147,11 @@ export default function RadarMap({ location, darkMode, heightClass = "h-[280px] 
     : "--:--";
 
   return (
-    <div className={`relative w-full overflow-hidden rounded-[26px] border border-sky-200/70 bg-sky-100 shadow-lg shadow-sky-900/5 dark:border-slate-700/70 dark:bg-slate-800 ${heightClass}`}>
+    <div className={`comic-card relative w-full overflow-hidden rounded-[26px] bg-sky-100 dark:bg-slate-800 ${heightClass}`}>
       <div ref={mapContainerRef} className="h-full w-full z-0" />
 
-      {/* ป้ายหัวข้อด้านบนซ้าย */}
-      <div className="pointer-events-none absolute left-4 top-3 z-10 rounded-full bg-white/80 px-3.5 py-1 text-base font-semibold text-slate-800 shadow-sm backdrop-blur-md dark:bg-slate-900/75 dark:text-slate-100">
+      {/* ป้ายไม้หัวข้อด้านบนซ้าย */}
+      <div className="wood-sign pointer-events-none absolute left-4 top-3 z-10 -rotate-1 rounded-xl px-4 py-1 text-base font-extrabold tracking-wide">
         เรดาร์ฝน
       </div>
 

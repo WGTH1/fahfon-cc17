@@ -43,3 +43,25 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ธีมการ์ตูน Angry Birds · ClickCamp 17 */
+.comic-card {
+  border: 3px solid #0f172a;
+  box-shadow: 0 5px 0 #0f172a;
+}
+.dark .comic-card {
+  border-color: #38bdf8;
+  box-shadow: 0 5px 0 #020617;
+}
+
+.wood-sign {
+  background: linear-gradient(180deg, #c68642 0%, #9a5b25 55%, #7c4518 100%);
+  border: 3px solid #0f172a;
+  box-shadow: 0 3px 0 #0f172a;
+  color: #fff;
+  text-shadow: 0 2px 0 #0f172a;
+}
+
+.comic-logo-text {
+  text-shadow: -2px -2px 0 #0f172a, 2px -2px 0 #0f172a, -2px 2px 0 #0f172a, 2px 2px 0 #0f172a, 0 4px 0 #0f172a;
+}
