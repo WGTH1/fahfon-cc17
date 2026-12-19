@@ -25,6 +25,7 @@ import { LocationInfo, WeatherData } from "@/lib/types";
 import { WeatherIcon } from "@/components/WeatherIcon";
 import { DetailCards } from "@/components/DetailCards";
 import { CommunityReports } from "@/components/CommunityReports";
+import { SpaceBirdsBackground } from "@/components/SpaceBirdsBackground";
 import {
   PeekingYellowBird,
   SlingshotLogoIcon,
@@ -159,7 +160,10 @@ export default function HomePage() {
   const currentDesc = weather ? describeWeatherCode(weather.current.weatherCode) : null;
 
   return (
-    <div className="cc17-bg min-h-screen text-white transition-colors duration-300">
+    <div className="cc17-bg relative min-h-screen overflow-x-clip text-white transition-colors duration-300">
+      {/* พื้นหลังอวกาศมีชีวิต: ดาวระยิบระยับ + น้องนกบินเล่น */}
+      <SpaceBirdsBackground />
+
       {/* แถบเมนูแบบ Glass Pill ลอยสไตล์ egco.clickcamp17.com */}
       <header className="sticky top-0 z-30 px-4 pt-3 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 rounded-full border-[1.5px] border-white/45 bg-[#542e96]/70 px-5 py-2.5 shadow-[0_10px_28px_rgba(18,6,46,0.35)] backdrop-blur-md">
