@@ -24,6 +24,7 @@ import {
 import { LocationInfo, WeatherData } from "@/lib/types";
 import { WeatherIcon } from "@/components/WeatherIcon";
 import { DetailCards } from "@/components/DetailCards";
+import { CommunityReports } from "@/components/CommunityReports";
 import {
   PeekingYellowBird,
   SlingshotLogoIcon,
@@ -433,6 +434,9 @@ export default function HomePage() {
                 {weather.daily[0] && (
                   <DetailCards current={weather.current} today={weather.daily[0]} />
                 )}
+
+                {/* กระดานรายงานอากาศจากเพื่อน ๆ (Supabase จริง) */}
+                <CommunityReports location={weather.location} />
               </>
             )}
 

@@ -1,0 +1,182 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { Loader2, MessageSquarePlus, Send } from "lucide-react";
+import { supabase, WeatherReportRow } from "@/lib/supabase";
+import { LocationInfo } from "@/lib/types";
+
+const CONDITIONS = [
+  { label: "ฝนตกแล้ว", emoji: "🌧️" },
+  { label: "แดดแรงมาก", emoji: "☀️" },
+  { label: "ลมแรง", emoji: "💨" },
+  { label: "อากาศสบาย", emoji: "😊" },
+];
+
+// การ์ด "รายงานอากาศจากเพื่อน ๆ" เชื่อมต่อ Supabase จริง
+export function CommunityReports({ location }: { location: LocationInfo }) {
+  const [reports, setReports] = useState<WeatherReportRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [condition, setCondition] = useState(CONDITIONS[0].label);
+  const [nickname, setNickname] = useState("");
+  const [note, setNote] = useState("");
+  const [feedback, setFeedback] = useState<string | null>(null);
+
+  const loadReports = useCallback(async () => {
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    const { data, error } = await supabase
+      .from("weather_reports")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(8);
+
+    if (!error && data) {
+      setReports(data as WeatherReportRow[]);
+    }
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    loadReports();
+  }, [loadReports]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase) {
+      setFeedback("ยังไม่ได้ตั้งค่า Supabase (.env.local)");
+      return;
+    }
+    setSubmitting(true);
+    setFeedback(null);
+    const locLabel = [location.name, location.admin1].filter(Boolean).join(", ");
+    const { error } = await supabase.from("weather_reports").insert({
+      location_name: locLabel,
+      latitude: location.latitude,
+      longitude: location.longitude,
+      condition,
+      note: note.trim() || null,
+      nickname: nickname.trim() || "ชาวค่าย ClickCamp 17",
+    });
+
+    if (error) {
+      setFeedback("ส่งรายงานไม่สำเร็จ ลองใหม่อีกครั้งนะครับ");
+    } else {
+      setNote("");
+      setFeedback("ส่งรายงานเรียบร้อยแล้ว! ขอบคุณมากครับ 🎉");
+      await loadReports();
+    }
+    setSubmitting(false);
+  };
+
+  return (
+    <section className="moon-slab p-6">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <MessageSquarePlus className="h-5 w-5 text-[#5b2fa8] dark:text-[#ffd76a]" />
+          <h2 className="text-lg font-bold text-[#2a0f63] dark:text-white">
+            รายงานอากาศจากเพื่อน ๆ (Supabase)
+          </h2>
+        </div>
+        <span className="rounded-full bg-[#5b2bb5]/10 px-3 py-1 text-xs font-semibold text-[#5b2fa8] dark:bg-white/10 dark:text-[#e4cdf8]">
+          ตำแหน่ง: {location.name}
+        </span>
+      </div>
+
+      {/* ฟอร์มส่งรายงานอากาศ */}
+      <form onSubmit={handleSubmit} className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-12">
+        <div className="flex flex-wrap gap-2 md:col-span-5">
+          {CONDITIONS.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => setCondition(item.label)}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                condition === item.label
+                  ? "bg-[#5b2bb5] text-white shadow-sm"
+                  : "bg-[#5b2bb5]/10 text-[#5b2fa8] hover:bg-[#5b2bb5]/20 dark:bg-white/10 dark:text-white"
+              }`}
+            >
+              {item.emoji} {item.label}
+            </button>
+          ))}
+        </div>
+
+        <input
+          type="text"
+          value={nickname}
+          onChange={(e) => setNickname(e.target.value)}
+          placeholder="ชื่อเล่น (ไม่ใส่ก็ได้)"
+          maxLength={40}
+          className="rounded-xl border border-[#5b2fa8]/25 bg-white px-3 py-2 text-sm text-[#2a0f63] outline-none focus:border-[#5b2bb5] md:col-span-2 dark:border-white/20 dark:bg-white/10 dark:text-white"
+        />
+
+        <input
+          type="text"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="บอกสภาพอากาศแถวนี้สั้น ๆ..."
+          maxLength={120}
+          className="rounded-xl border border-[#5b2fa8]/25 bg-white px-3 py-2 text-sm text-[#2a0f63] outline-none focus:border-[#5b2bb5] md:col-span-3 dark:border-white/20 dark:bg-white/10 dark:text-white"
+        />
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7a45cf] to-[#b04bf0] px-4 py-2 text-sm font-bold text-white shadow transition hover:opacity-95 disabled:opacity-60 md:col-span-2"
+        >
+          {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+          ส่งรายงาน
+        </button>
+      </form>
+
+      {feedback && (
+        <p className="mb-4 text-xs font-semibold text-[#5b2fa8] dark:text-[#ffd76a]">
+          {feedback}
+        </p>
+      )}
+
+      {/* รายการรายงานล่าสุด */}
+      {loading ? (
+        <div className="flex items-center gap-2 text-sm text-[#5b2fa8]/70 dark:text-white/60">
+          <Loader2 className="h-4 w-4 animate-spin" /> กำลังโหลดรายงานจากฐานข้อมูล...
+        </div>
+      ) : reports.length === 0 ? (
+        <p className="rounded-2xl bg-[#5b2bb5]/5 p-4 text-center text-sm text-[#5b2fa8]/80 dark:bg-white/5 dark:text-white/70">
+          ยังไม่มีรายงานอากาศเลย — เป็นคนแรกที่แจ้งข่าวให้เพื่อน ๆ กัน! 🐦✨
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {reports.map((r) => (
+            <div
+              key={r.id}
+              className="rounded-2xl border border-[#5b2fa8]/15 bg-white/80 p-3.5 text-sm shadow-sm dark:border-white/10 dark:bg-white/5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-[#5b2fa8] dark:text-[#ffd76a]">{r.condition}</span>
+                <span className="text-[11px] text-slate-500 dark:text-white/50">
+                  {new Date(r.created_at).toLocaleTimeString("th-TH", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </span>
+              </div>
+              <div className="mt-1 text-xs font-semibold text-slate-700 dark:text-white/85">
+                {r.location_name}
+              </div>
+              {r.note && (
+                <p className="mt-1 text-xs text-slate-600 dark:text-white/70">“{r.note}”</p>
+              )}
+              <div className="mt-2 text-[11px] text-slate-400 dark:text-white/45">
+                โดย {r.nickname}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
