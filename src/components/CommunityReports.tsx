@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Loader2, MessageSquarePlus, Send } from "lucide-react";
+import { Loader2, MessageSquarePlus, Send, Trash2 } from "lucide-react";
 import { supabase, WeatherReportRow } from "@/lib/supabase";
 import { LocationInfo } from "@/lib/types";
 
@@ -70,6 +70,18 @@ export function CommunityReports({ location }: { location: LocationInfo }) {
       await loadReports();
     }
     setSubmitting(false);
+  };
+
+  // ลบรายงานออกจาก Supabase
+  const handleDelete = async (id: string) => {
+    if (!supabase) return;
+    const { error } = await supabase.from("weather_reports").delete().eq("id", id);
+    if (!error) {
+      setReports((prev) => prev.filter((r) => r.id !== id));
+      setFeedback("ลบรายงานเรียบร้อยแล้ว");
+    } else {
+      setFeedback("ลบรายงานไม่สำเร็จ ลองใหม่อีกครั้งนะครับ");
+    }
   };
 
   return (
@@ -170,8 +182,16 @@ export function CommunityReports({ location }: { location: LocationInfo }) {
               {r.note && (
                 <p className="mt-1 text-xs text-slate-600 dark:text-white/70">“{r.note}”</p>
               )}
-              <div className="mt-2 text-[11px] text-slate-400 dark:text-white/45">
-                โดย {r.nickname}
+              <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400 dark:text-white/45">
+                <span>โดย {r.nickname}</span>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(r.id)}
+                  title="ลบรายงานนี้"
+                  className="rounded-md p-1 text-slate-400 transition hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/40 dark:hover:text-rose-400"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
               </div>
             </div>
           ))}
