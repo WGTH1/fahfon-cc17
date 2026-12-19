@@ -456,9 +456,6 @@ export default function HomePage() {
                   <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
                     เรดาร์ฝนแบบเรียลไทม์ — {weather.location.name}
                   </h1>
-                  <span className="text-sm text-slate-600 dark:text-slate-400">
-                    ข้อมูลแผนที่ฝนจาก RainViewer API (กดปุ่มเล่นเพื่อดูทิศทางกลุ่มฝน)
-                  </span>
                 </div>
                 <RadarMap
                   location={weather.location}
